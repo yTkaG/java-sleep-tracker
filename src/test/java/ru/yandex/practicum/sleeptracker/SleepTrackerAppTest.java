@@ -107,8 +107,9 @@ class SleepTrackerAppTest {
 
     @Test
     void shouldReturnZeroForAverageWhenSessionsAreEmpty() {
+        double minutes = 0.0;
         assertEquals(
-                "Средняя продолжительность сна: 0,00 минут",
+                "Средняя продолжительность сна: " + String.format("%.2f", minutes) + " минут",
                 new AvgSleepDurationFunction().apply(List.of())
         );
     }
