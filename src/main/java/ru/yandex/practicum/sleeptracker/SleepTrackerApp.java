@@ -7,7 +7,10 @@ public class SleepTrackerApp {
     static private final List<SleepAnalysisFunction> functions = List.of(
             new TotalSleepSessionsFunction(),
             new MinSleepDurationFunction(),
-            new MaxSleepDurationFunction()
+            new MaxSleepDurationFunction(),
+            new AvgSleepDurationFunction(),
+            new BadSleepCountFunction(),
+            new CountSleeplessNights()
     );
 
     public static void main(String[] args) {
