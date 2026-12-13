@@ -10,7 +10,8 @@ public class SleepTrackerApp {
             new MaxSleepDurationFunction(),
             new AvgSleepDurationFunction(),
             new BadSleepCountFunction(),
-            new CountSleeplessNights()
+            new CountSleeplessNights(),
+            new ChronotypeFunction()
     );
 
     public static void main(String[] args) {
