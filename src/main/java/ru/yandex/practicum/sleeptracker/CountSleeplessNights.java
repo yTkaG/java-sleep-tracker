@@ -30,7 +30,7 @@ public class CountSleeplessNights implements SleepAnalysisFunction {
 
         long totalNights = Period.between(firstDate, lastDate).getDays();
 
-        long sleeplessNights = LongStream.rangeClosed(0, totalNights)
+        long sleeplessNights = LongStream.rangeClosed(1, totalNights)
                 .mapToObj(firstDate::plusDays)
                 .filter(nightDate -> sessions.stream()
                         .noneMatch(session -> {
