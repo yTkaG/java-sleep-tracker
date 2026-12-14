@@ -35,8 +35,7 @@ public class LogReader {
                     })
                     .toList();
         } catch (IOException e) {
-            System.out.println("Ошибка чтения файла: " + e.getMessage());
-            return List.of();
+            throw new IOException("Ошибка чтения файла: " + e.getMessage());
         }
     }
 }
