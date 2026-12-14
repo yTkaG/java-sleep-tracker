@@ -217,6 +217,22 @@ class SleepTrackerAppTest {
     }
 
     @Test
+    void shouldReturnOneSleepBeforeNOON() {
+        List<SleepingSession> sessions = List.of(
+                new SleepingSession(
+                        LocalDateTime.of(2025, 10, 1, 7, 0),
+                        LocalDateTime.of(2025, 10, 2, 11, 0),
+                        SleepQuality.GOOD
+                )
+        );
+
+        assertEquals(
+                "Количество бессонных ночей: 1",
+                new CountSleeplessNights().apply(sessions)
+        );
+    }
+
+    @Test
     void shouldReturnZeroForConsecutiveNights() {
         List<SleepingSession> sessions = List.of(
                 new SleepingSession(
@@ -254,6 +270,27 @@ class SleepTrackerAppTest {
 
         assertEquals(
                 "Количество бессонных ночей: 1",
+                new CountSleeplessNights().apply(sessions)
+        );
+    }
+
+    @Test
+    void shouldCountSleeplessNightsForPeriodLongerThanMonth() {
+        List<SleepingSession> sessions = List.of(
+                new SleepingSession(
+                        LocalDateTime.of(2025, 10, 1, 23, 0),
+                        LocalDateTime.of(2025, 10, 2, 7, 0),
+                        SleepQuality.GOOD
+                ),
+                new SleepingSession(
+                        LocalDateTime.of(2025, 11, 1, 23, 0),
+                        LocalDateTime.of(2025, 11, 2, 7, 0),
+                        SleepQuality.GOOD
+                )
+        );
+
+        assertEquals(
+                "Количество бессонных ночей: 30",
                 new CountSleeplessNights().apply(sessions)
         );
     }

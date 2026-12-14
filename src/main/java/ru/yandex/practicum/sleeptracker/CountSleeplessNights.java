@@ -3,14 +3,11 @@ package ru.yandex.practicum.sleeptracker;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.Period;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.stream.LongStream;
 
 public class CountSleeplessNights implements SleepAnalysisFunction {
-
-    private static final LocalTime NIGHT_START = LocalTime.MIDNIGHT;
-    private static final LocalTime NIGHT_END = LocalTime.of(6, 0);
 
     @Override
     public String apply(List<SleepingSession> sessions) {
@@ -28,9 +25,20 @@ public class CountSleeplessNights implements SleepAnalysisFunction {
                 .max(LocalDate::compareTo)
                 .orElseThrow();
 
-        long totalNights = Period.between(firstDate, lastDate).getDays();
+        long totalNights = ChronoUnit.DAYS.between(firstDate, lastDate);
 
-        long sleeplessNights = LongStream.rangeClosed(1, totalNights)
+        long index = 1;
+
+        LocalTime time = sessions.stream()
+                .map(session -> session.sleepStart.toLocalTime())
+                .min(LocalTime::compareTo)
+                .orElseThrow();
+
+        if (time.isBefore(LocalTime.NOON)) {
+            index = 0;
+        }
+
+        long sleeplessNights = LongStream.rangeClosed(index, totalNights)
                 .mapToObj(firstDate::plusDays)
                 .filter(nightDate -> sessions.stream()
                         .noneMatch(session -> {
