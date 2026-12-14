@@ -17,7 +17,14 @@ public class SleepTrackerApp {
 
     public static void main(String[] args) {
 
+        if (args.length == 0) {
+            System.out.println("Ошибка чтения лога сна\n" +
+                    "Для передачи лога укажите его путь к файлу");
+            return;
+        }
+
         List<SleepingSession> sleepingSessions;
+
         try {
             sleepingSessions = new LogReader().read(args[0]);
         } catch (IOException e) {

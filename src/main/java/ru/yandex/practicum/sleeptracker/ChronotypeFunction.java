@@ -14,7 +14,7 @@ public class ChronotypeFunction implements SleepAnalysisFunction {
 
         Map<LocalDate, List<SleepingSession>> nights = sessions.stream()
                 .filter(s -> {
-                    LocalDateTime nightStart = s.sleepStart.toLocalDate().atTime(LocalTime.MIDNIGHT);
+                    LocalDateTime nightStart = s.wakeUp.toLocalDate().atTime(LocalTime.MIDNIGHT);
                     LocalDateTime nightEnd = s.wakeUp.toLocalDate().atTime(LocalTime.of(6, 0));
                     return s.sleepStart.isBefore(nightEnd)
                             && s.wakeUp.isAfter(nightStart);

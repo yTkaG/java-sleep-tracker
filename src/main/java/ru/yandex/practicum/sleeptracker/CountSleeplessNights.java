@@ -30,9 +30,10 @@ public class CountSleeplessNights implements SleepAnalysisFunction {
         long index = 1;
 
         LocalTime time = sessions.stream()
-                .map(session -> session.sleepStart.toLocalTime())
-                .min(LocalTime::compareTo)
-                .orElseThrow();
+                .map(session -> session.sleepStart)
+                .min(LocalDateTime::compareTo)
+                .orElseThrow()
+                .toLocalTime();
 
         if (time.isBefore(LocalTime.NOON)) {
             index = 0;

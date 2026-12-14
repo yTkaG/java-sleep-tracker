@@ -295,6 +295,29 @@ class SleepTrackerAppTest {
         );
     }
 
+    @Test
+    void lateFirstSessionAndMorningSecondSession_givesZeroSleeplessNights() {
+        List<SleepingSession> sessions = List.of(
+                new SleepingSession(
+                        LocalDateTime.of(2025, 10, 1, 23, 30),
+                        LocalDateTime.of(2025, 10, 2, 10, 0),
+                        SleepQuality.GOOD
+                ),
+                new SleepingSession(
+                        LocalDateTime.of(2025, 10, 2, 11, 0),
+                        LocalDateTime.of(2025, 10, 2, 11, 30),
+                        SleepQuality.GOOD
+                )
+        );
+
+        CountSleeplessNights function = new CountSleeplessNights();
+
+        assertEquals(
+                "Количество бессонных ночей: 0",
+                function.apply(sessions)
+        );
+    }
+
     //ChronotypeFunction
 
     @Test
@@ -413,6 +436,25 @@ class SleepTrackerAppTest {
 
         assertEquals(
                 "Хронотип пользователя: Голубь",
+                new ChronotypeFunction().apply(sessions)
+        );
+    }
+
+    @Test
+    void midnightWakeUpSessionIsNotCountedAsNightSession() {
+        List<SleepingSession> sessions = List.of(
+                new SleepingSession(
+                        LocalDateTime.of(2025, 10, 1, 21, 0),
+                        LocalDateTime.of(2025, 10, 2, 0, 0),
+                        SleepQuality.GOOD),
+                new SleepingSession(
+                        LocalDateTime.of(2025, 10, 2, 23, 30),
+                        LocalDateTime.of(2025, 10, 3, 10, 0),
+                        SleepQuality.GOOD)
+        );
+
+        assertEquals(
+                "Хронотип пользователя: Сова",
                 new ChronotypeFunction().apply(sessions)
         );
     }
