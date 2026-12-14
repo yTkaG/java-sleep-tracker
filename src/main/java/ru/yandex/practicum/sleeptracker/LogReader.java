@@ -20,7 +20,7 @@ public class LogReader {
 
         Path is = Path.of(resourceName);
 
-        try (BufferedReader reader = Files.newBufferedReader(is, StandardCharsets.UTF_8)){
+        try (BufferedReader reader = Files.newBufferedReader(is, StandardCharsets.UTF_8)) {
             Stream<String> lines = reader.lines();
             return lines
                     .map(String::trim)
