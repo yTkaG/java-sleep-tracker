@@ -1,8 +1,11 @@
 package ru.yandex.practicum.sleeptracker;
 
+import java.io.IOException;
 import java.util.List;
 
 public class SleepTrackerApp {
+
+
 
     private static final List<SleepAnalysisFunction> functions = List.of(
             new TotalSleepSessionsFunction(),
@@ -16,7 +19,13 @@ public class SleepTrackerApp {
 
     public static void main(String[] args) {
 
-        List<SleepingSession> sleepingSessions = new LogReader().read("/sleep_log.txt");
+        List<SleepingSession> sleepingSessions;
+        try {
+            sleepingSessions = new LogReader().read(args[0]);
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+            return;
+        }
 
         functions.stream()
                 .map(function -> function.apply(sleepingSessions))
