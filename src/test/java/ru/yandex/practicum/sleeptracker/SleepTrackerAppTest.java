@@ -371,6 +371,32 @@ class SleepTrackerAppTest {
     }
 
     @Test
+    void shouldDetermineDoveChronotype() {
+        List<SleepingSession> sessions = List.of(
+                new SleepingSession(
+                        LocalDateTime.of(2025, 10, 1, 21, 0),
+                        LocalDateTime.of(2025, 10, 2, 1, 0),
+                        SleepQuality.GOOD
+                ),
+                new SleepingSession(
+                        LocalDateTime.of(2025, 10, 2, 2, 0),
+                        LocalDateTime.of(2025, 10, 2, 6, 0),
+                        SleepQuality.GOOD
+                ),
+                new SleepingSession(
+                        LocalDateTime.of(2025, 10, 2, 23, 30),
+                        LocalDateTime.of(2025, 10, 3, 10, 0),
+                        SleepQuality.GOOD
+                )
+        );
+
+        assertEquals(
+                "Хронотип пользователя: Голубь",
+                new ChronotypeFunction().apply(sessions)
+        );
+    }
+
+    @Test
     void shouldDetermineDoveWhenChronotypeCountsAreEqual() {
         List<SleepingSession> sessions = List.of(
                 new SleepingSession(

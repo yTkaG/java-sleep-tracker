@@ -5,8 +5,6 @@ import java.util.List;
 
 public class SleepTrackerApp {
 
-
-
     private static final List<SleepAnalysisFunction> functions = List.of(
             new TotalSleepSessionsFunction(),
             new MinSleepDurationFunction(),

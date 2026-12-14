@@ -1,5 +1,6 @@
 package ru.yandex.practicum.sleeptracker;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
@@ -11,16 +12,28 @@ public class ChronotypeFunction implements SleepAnalysisFunction {
     @Override
     public String apply(List<SleepingSession> sessions) {
 
-        Map<Chronotype, Long> counts = sessions.stream()
+        Map<LocalDate, List<SleepingSession>> nights = sessions.stream()
                 .filter(s -> {
                     LocalDateTime nightStart = s.sleepStart.toLocalDate().atTime(LocalTime.MIDNIGHT);
                     LocalDateTime nightEnd = s.wakeUp.toLocalDate().atTime(LocalTime.of(6, 0));
                     return s.sleepStart.isBefore(nightEnd)
                             && s.wakeUp.isAfter(nightStart);
                 })
-                .map(s -> {
-                    LocalTime sleep = s.sleepStart.toLocalTime();
-                    LocalTime wake = s.wakeUp.toLocalTime();
+                .collect(Collectors.groupingBy(s -> s.wakeUp.toLocalDate()));
+
+        Map<Chronotype, Long> counts = nights.values().stream()
+                .map(nightSessions -> {
+                    LocalDateTime nightSleepStart = nightSessions.stream()
+                            .map(s -> s.sleepStart)
+                            .min(LocalDateTime::compareTo)
+                            .orElseThrow();
+                    LocalDateTime nightWakeUp = nightSessions.stream()
+                            .map(s -> s.wakeUp)
+                            .max(LocalDateTime::compareTo)
+                            .orElseThrow();
+
+                    LocalTime sleep = nightSleepStart.toLocalTime();
+                    LocalTime wake = nightWakeUp.toLocalTime();
 
                     if (sleep.isAfter(LocalTime.of(23, 0))
                             && wake.isAfter(LocalTime.of(9, 0))) {
